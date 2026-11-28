@@ -1,7 +1,10 @@
 name: Compilar Vendímetro
 
 on:
+  # cada push a una rama compila; al publicar la versión GitHub crea la etiqueta vX.Y y eso NO debe recompilar
+  # (antes se compilaba dos veces y la segunda reemplazaba los instaladores ya descargados)
   push:
+    branches: ['**']
   workflow_dispatch:
 
 # para subir los instaladores directo al release de la versión (si ya existe, aunque sea borrador)
